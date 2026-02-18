@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 My Notes</h1>
+            <div class="header-controls">
+                <input type="text" id="searchBar" placeholder="Search notes...">
+                <button id="voiceSearchBtn" class="icon-btn" title="Voice search">🎤</button>
+                <button id="themeToggle" class="icon-btn" title="Toggle theme">🌙</button>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button id="addNoteBtn" class="btn-primary">+ Add Note</button>
+            <div class="control-group">
+                <button id="exportBtn" class="btn-secondary" title="Export notes">📥 Export</button>
+                <label for="importFile" class="btn-secondary" title="Import notes">📤 Import</label>
+                <input type="file" id="importFile" accept=".json" style="display:none">
+            </div>
+            <select id="sortSelect">
+                <option value="date-desc">Newest First</option>
+                <option value="date-asc">Oldest First</option>
+                <option value="title">Title A-Z</option>
+            </select>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="tab-btn active" data-filter="all">All Notes</button>
+            <button class="tab-btn" data-filter="pinned">📌 Pinned</button>
+            <button class="tab-btn" data-filter="favorites">⭐ Favorites</button>
+            <button class="tab-btn" data-filter="archived">📦 Archived</button>
+        </div>
+
+        <div id="notesGrid" class="notes-grid"></div>
+
+        <!-- Modal for Add/Edit Note -->
+        <div id="noteModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">Add Note</h2>
+                <input type="text" id="noteTitle" placeholder="Note Title" maxlength="100">
+                
+                <div class="editor-toolbar">
+                    <button type="button" class="format-btn" data-cmd="bold" title="Bold"><b>B</b></button>
+                    <button type="button" class="format-btn" data-cmd="italic" title="Italic"><i>I</i></button>
+                    <button type="button" class="format-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+                    <button type="button" class="format-btn" data-cmd="insertUnorderedList" title="Bullet List">•</button>
+                    <button type="button" id="voiceInputBtn" class="format-btn" title="Voice input">🎤</button>
+                </div>
+                
+                <div id="noteContent" contenteditable="true" class="rich-editor" data-placeholder="Write your note here..."></div>
+                
+                <input type="text" id="noteTags" placeholder="Add tags (comma separated): work, personal, ideas..." maxlength="100">
+                
+                <div class="modal-footer">
+                    <select id="noteColor">
+                        <option value="#fff">Default</option>
+                        <option value="#ffe4e1">Pink</option>
+                        <option value="#e1f5ff">Blue</option>
+                        <option value="#e1ffe1">Green</option>
+                        <option value="#fff9e1">Yellow</option>
+                        <option value="#f3e5f5">Purple</option>
+                        <option value="#fff3e0">Orange</option>
+                    </select>
+                    <label><input type="checkbox" id="noteFavorite"> ⭐ Favorite</label>
+                    <label><input type="checkbox" id="notePinned"> 📌 Pin</label>
+                    <button id="saveNoteBtn" class="btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
